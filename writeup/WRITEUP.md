@@ -13,7 +13,7 @@ listings without a photo, **62%**.
 
 ## What we built
 
-**Long Stay Fund** [live demo: TODO] turns one prediction, *how long will this pet wait?*, into
+**Long Stay Fund** ([live demo](https://long-stay-fund.vercel.app)) turns one prediction, *how long will this pet wait?*, into
 funding and help:
 
 1. **A feed ranked by need.** Donors see the pets most likely to wait longest first. Each pet has a
@@ -105,7 +105,8 @@ Kaggle Notebook runs everything and exports the site's adoption, text, image and
 | Domain | about RM 4 |
 
 Total: **RM 4 to 25 a month**, and it barely moves with traffic, because no request reaches a server
-we pay for. (Vercel's free plan is for non-commercial use, so we recommend Cloudflare.)
+we pay for. (The demo runs on Vercel's free plan, which is for non-commercial use; for production we
+recommend Cloudflare.)
 
 ## Expected funds
 
@@ -138,4 +139,4 @@ Pet photos and listings in the demo and video: PetFinder.my (competition data), 
 hosts' permission.
 
 Links: [Kaggle notebook](https://www.kaggle.com/code/nataneldaniel/long-stay-fund),
-[code](https://github.com/natanelDaniel/long-stay-fund), live demo [TODO: URL], video [TODO: YouTube URL].
+[code](https://github.com/natanelDaniel/long-stay-fund), [live demo](https://long-stay-fund.vercel.app), video [TODO: YouTube URL].

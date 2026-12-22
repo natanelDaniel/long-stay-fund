@@ -3,7 +3,7 @@
 Funding the pets who wait longest. An entry to the
 [PetFinder.my AI Fur Good](https://www.kaggle.com/competitions/petfinder-ai-fur-good) hackathon.
 
-**Live demo:** to be added. <!-- TODO: live demo URL -->
+**Live demo:** [long-stay-fund.vercel.app](https://long-stay-fund.vercel.app)
 **Video:** to be added. <!-- TODO: YouTube URL -->
 **Kaggle notebook:** [nataneldaniel/long-stay-fund](https://www.kaggle.com/code/nataneldaniel/long-stay-fund).
 
@@ -64,8 +64,10 @@ npm run dev          # http://localhost:5173
 npm run build        # static files in web/dist
 ```
 
-The live demo is built this way, on a machine that has the demo data, and that build is what gets
-deployed. It is never deployed by a Git-connected build of this repository, which has no demo data.
+The live demo is built this way, on a machine that has the demo data, and that build is uploaded to Vercel
+with `web/vercel.json` (security headers, and no search-engine indexing of the competition data). It is never
+deployed by a Git-connected build of this repository, which has no demo data. `web/public/_headers` holds the
+same headers for Cloudflare Pages.
 
 ## Reproduce the model
 

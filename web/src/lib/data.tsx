@@ -19,7 +19,7 @@ interface DataState {
 }
 
 /** Follows a sentence that names the missing part: why a clone lacks it and how to get it. */
-export const BUILD_HINT = 'They come from the competition data, which the rules do not allow in the source code. Build them with src/make_demo_assets.py (see the README).'
+export const BUILD_HINT = 'They come from the competition data, which the rules do not allow in the source code. Build them with src/make_demo_assets.py (see the README), or open the live demo at long-stay-fund.vercel.app.'
 
 const DataContext = createContext<DataState>({ labelStatus: 'loading', demoStatus: 'loading', pets: [], byId: new Map() })
 

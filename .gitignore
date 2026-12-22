@@ -24,3 +24,5 @@ results/*/demo_predictions.csv
 *.stackdump
 # photo embeddings and other arrays computed from the competition photos
 *.npz
+# local copy of the built site that is uploaded to Vercel (has the demo data): never commit it
+/deploy/
