@@ -1,0 +1,25 @@
+photos 14652, long-stay share 0.272
+flag             share present long if present long if absent  diff pp
+p_subject_focus          0.002   (too few to compare)
+p_eyes                   0.736           0.264          0.294     -3.0
+p_face                   0.900           0.267          0.312     -4.4
+p_near                   0.851           0.263          0.323     -6.0
+p_action                 0.000   (too few to compare)
+p_accessory              0.022           0.250          0.272     -2.2
+p_group                  0.140           0.294          0.268     +2.5
+p_collage                0.054           0.348          0.268     +8.0
+p_human                  0.168           0.229          0.281     -5.2
+p_occlusion              0.185           0.245          0.278     -3.2
+p_info                   0.037           0.369          0.268    +10.0
+p_blur                   0.057           0.268          0.272     -0.4
+
+young pets only (<= 3 months):
+p_face           long if present 0.171  absent 0.225  diff -5.4 pp
+p_eyes           long if present 0.166  absent 0.206  diff -4.0 pp
+p_near           long if present 0.163  absent 0.242  diff -8.0 pp
+p_blur           long if present 0.192  absent 0.175  diff +1.7 pp
+p_occlusion      long if present 0.191  absent 0.172  diff +1.9 pp
+p_collage        long if present 0.284  absent 0.170  diff +11.4 pp
+p_info           long if present 0.293  absent 0.171  diff +12.2 pp
+p_human          long if present 0.178  absent 0.176  diff +0.2 pp
+p_group          long if present 0.221  absent 0.167  diff +5.4 pp

@@ -1,0 +1,16 @@
+# Cloudflare Pages response headers (ignored by the Vite dev/preview servers).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Hashed build files never change.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Model files: a rescuer downloads them once a week at most (about 27 MB in all).
+/models/*
+  Cache-Control: public, max-age=604800
+
+/demo/*
+  Cache-Control: public, max-age=86400

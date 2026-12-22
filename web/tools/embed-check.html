@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>embed check (dev tool)</title>
+    <style>
+      body { font: 14px/1.4 system-ui, sans-serif; margin: 24px; }
+      pre { font: 12px/1.45 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>embedImage check</h1>
+    <p>Dev-only page, not part of the app. Embeds the photos in tools/parity-images with
+      <code>embedImage</code> and compares with the Python vectors in tools/parity-ref.json.
+      Add <code>?n=5</code> to embed fewer photos.</p>
+    <pre id="out">running...</pre>
+    <script type="module" src="./embed-check.ts"></script>
+  </body>
+</html>

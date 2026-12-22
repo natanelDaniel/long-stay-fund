@@ -1,0 +1,79 @@
+{
+ "stages": [
+  {
+   "stage": "B listing fields",
+   "qwk": 0.3684849323460918,
+   "qwk_fold_sd": 0.011756006999219004,
+   "auc_long": 0.7442693920382624,
+   "brier_long": 0.1706623779705645
+  },
+  {
+   "stage": "C + rescuer count",
+   "qwk": 0.39239344255817865,
+   "qwk_fold_sd": 0.015886414264227273,
+   "auc_long": 0.7657681239524023,
+   "brier_long": 0.16583898164224004
+  },
+  {
+   "stage": "D + text",
+   "qwk": 0.3948941558639403,
+   "qwk_fold_sd": 0.01073762126879874,
+   "auc_long": 0.7688260364877151,
+   "brier_long": 0.1647857134771689
+  },
+  {
+   "stage": "E + photo embedding",
+   "qwk": 0.428900019533036,
+   "qwk_fold_sd": 0.017336804008777452,
+   "auc_long": 0.7852728284807607,
+   "brier_long": 0.15976596820202293
+  },
+  {
+   "stage": "F + photo quality",
+   "qwk": 0.43165496766014655,
+   "qwk_fold_sd": 0.015580352447305374,
+   "auc_long": 0.7894876392857404,
+   "brier_long": 0.15833724884032485
+  }
+ ],
+ "importance_long": {
+  "image_score": 0.1556,
+  "rescuer_count": 0.134,
+  "Age": 0.0647,
+  "paw_score": 0.0574,
+  "Breed1": 0.0524,
+  "desc_words": 0.0461,
+  "text_score": 0.0444,
+  "p_blur": 0.0274,
+  "p_accessory": 0.0272,
+  "p_subject_focus": 0.0259,
+  "p_info": 0.0259,
+  "p_occlusion": 0.0253,
+  "p_human": 0.0249,
+  "p_collage": 0.0248,
+  "p_group": 0.0244,
+  "p_action": 0.0244,
+  "Sterilized": 0.0243,
+  "p_near": 0.0231,
+  "p_face": 0.0218,
+  "PhotoAmt": 0.0212,
+  "p_eyes": 0.0209,
+  "State": 0.0202,
+  "Fee": 0.0159,
+  "Quantity": 0.0156,
+  "Breed2": 0.0115,
+  "Gender": 0.0056,
+  "MaturitySize": 0.0051,
+  "Vaccinated": 0.0045,
+  "Dewormed": 0.0043,
+  "Color2": 0.0039,
+  "FurLength": 0.0037,
+  "pure_breed": 0.0036,
+  "Color1": 0.0034,
+  "Type": 0.0033,
+  "has_name": 0.0014,
+  "Color3": 0.0007,
+  "Health": 0.0007,
+  "VideoAmt": 0.0006
+ }
+}

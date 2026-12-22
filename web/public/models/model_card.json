@@ -1,0 +1,109 @@
+{
+ "trainedOn": {
+  "listings": 14993,
+  "rescuers": 5595,
+  "photos": 14652
+ },
+ "adoptionModel": {
+  "qwk": 0.438,
+  "aucLongStay": 0.791,
+  "brierLongStay": 0.1578,
+  "brierPrior": 0.2016,
+  "daysMae": 30.0,
+  "daysMaePrior": 35.5
+ },
+ "photoModel": {
+  "pawpularityRmse": 17.8,
+  "pawpularityRmseMeanOnly": 20.59,
+  "flagAuc": {
+   "Subject Focus": 0.938,
+   "Eyes": 0.876,
+   "Face": 0.932,
+   "Near": 0.962,
+   "Action": 0.84,
+   "Accessory": 0.922,
+   "Group": 0.972,
+   "Collage": 0.982,
+   "Human": 0.978,
+   "Occlusion": 0.965,
+   "Info": 0.944,
+   "Blur": 0.869
+  }
+ },
+ "longStayShare": 0.28,
+ "ablation": [
+  {
+   "inputs": "age + type only",
+   "qwk": 0.232,
+   "auc": 0.646
+  },
+  {
+   "inputs": "all listing fields",
+   "qwk": 0.38,
+   "auc": 0.747
+  },
+  {
+   "inputs": "+ rescuer's listing count",
+   "qwk": 0.394,
+   "auc": 0.77
+  },
+  {
+   "inputs": "+ description text",
+   "qwk": 0.398,
+   "auc": 0.77
+  },
+  {
+   "inputs": "+ photo embedding",
+   "qwk": 0.433,
+   "auc": 0.787
+  },
+  {
+   "inputs": "+ photo-quality checks (final)",
+   "qwk": 0.438,
+   "auc": 0.791
+  }
+ ],
+ "calibration": [
+  {
+   "predicted": 0.076,
+   "actual": 0.047,
+   "n": 2530
+  },
+  {
+   "predicted": 0.145,
+   "actual": 0.125,
+   "n": 4067
+  },
+  {
+   "predicted": 0.247,
+   "actual": 0.24,
+   "n": 2601
+  },
+  {
+   "predicted": 0.348,
+   "actual": 0.349,
+   "n": 1826
+  },
+  {
+   "predicted": 0.448,
+   "actual": 0.478,
+   "n": 1511
+  },
+  {
+   "predicted": 0.548,
+   "actual": 0.581,
+   "n": 1166
+  },
+  {
+   "predicted": 0.647,
+   "actual": 0.667,
+   "n": 857
+  },
+  {
+   "predicted": 0.743,
+   "actual": 0.777,
+   "n": 435
+  }
+ ],
+ "generated": "2026-12-22"
+}

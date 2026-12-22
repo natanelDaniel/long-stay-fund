@@ -1,0 +1,13 @@
+{
+  "id": "nataneldaniel/long-stay-fund",
+  "title": "Long Stay Fund",
+  "code_file": "long-stay-fund-model.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": ["petfinder-ai-fur-good"],
+  "kernel_sources": []
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+  <!-- The site's mark (Mark in src/components/Chrome.tsx): four week cells, two of them covered. -->
+  <style>
+    .accent { fill: #256f82; }
+    .ink { fill: #12110f; }
+    @media (prefers-color-scheme: dark) {
+      .accent { fill: #8cc9d8; }
+      .ink { fill: #ecebe8; }
+    }
+  </style>
+  <rect class="accent" x="0" y="0" width="10" height="10" rx="2" />
+  <rect class="accent" x="12" y="0" width="10" height="10" rx="2" />
+  <rect class="ink" x="0" y="12" width="10" height="10" rx="2" />
+  <rect class="ink" x="12" y="12" width="10" height="10" rx="2" opacity="0.28" />
+</svg>

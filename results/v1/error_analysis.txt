@@ -1,0 +1,36 @@
+calibration of P(not adopted in 100 days):
+                n  predicted  actual
+p_long                             
+(0.0, 0.1]  4819      0.052   0.074
+(0.1, 0.2]  2895      0.146   0.172
+(0.2, 0.3]  1848      0.247   0.278
+(0.3, 0.4]  1369      0.348   0.345
+(0.4, 0.5]  1143      0.447   0.454
+(0.5, 0.6]  1025      0.549   0.545
+(0.6, 0.7]   848      0.647   0.606
+(0.7, 1.0]  1046      0.784   0.728
+
+by type (1 dog, 2 cat):
+  1                      n= 8132  QWK 0.435  AUC4 0.789  long share 0.30
+  2                      n= 6861  QWK 0.410  AUC4 0.790  long share 0.26
+
+by age months:
+  (-1, 2]                n= 5986  QWK 0.349  AUC4 0.784  long share 0.17
+  (2, 6]                 n= 4228  QWK 0.363  AUC4 0.748  long share 0.29
+  (6, 12]                n= 1997  QWK 0.410  AUC4 0.743  long share 0.43
+  (12, 36]               n= 1824  QWK 0.460  AUC4 0.752  long share 0.43
+  (36, 300]              n=  958  QWK 0.411  AUC4 0.776  long share 0.34
+
+by rescuer listings:
+  (0, 1]                 n= 3783  QWK 0.391  AUC4 0.739  long share 0.44
+  (1, 5]                 n= 3836  QWK 0.431  AUC4 0.763  long share 0.30
+  (5, 20]                n= 3015  QWK 0.414  AUC4 0.785  long share 0.20
+  (20, 100]              n= 2725  QWK 0.442  AUC4 0.788  long share 0.21
+  (100, 1000]            n= 1634  QWK 0.350  AUC4 0.718  long share 0.12
+
+by photo count:
+  (-1, 0]                n=  341  QWK 0.343  AUC4 0.719  long share 0.62
+  (0, 1]                 n= 3075  QWK 0.405  AUC4 0.760  long share 0.33
+  (1, 3]                 n= 5029  QWK 0.449  AUC4 0.787  long share 0.29
+  (3, 6]                 n= 4649  QWK 0.427  AUC4 0.789  long share 0.25
+  (6, 40]                n= 1899  QWK 0.387  AUC4 0.774  long share 0.17

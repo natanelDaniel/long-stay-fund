@@ -1,0 +1,586 @@
+@import url('https://api.fontshare.com/v2/css?f[]=boska@400,500,400i&f[]=switzer@400,500,600&display=swap');
+@import './styles/cards.css';
+@import './styles/feed.css';
+@import './styles/pet.css';
+@import './styles/sponsor.css';
+@import './styles/doctor.css';
+@import './styles/how.css';
+
+/* Long Stay Fund: putty ground, paper cards, black ink, one teal for actions and covered weeks. */
+:root {
+  --ground: #dedad3;
+  --surface: #d1ccc3;
+  --paper: #f3f2ef;
+  --paper-2: #e8e6e1;
+  --cell: #d8d5cf;
+  --ink: #12110f;
+  --muted: #514d47;
+  --accent: #256f82;
+  --accent-hover: #1b5867;
+  --accent-ink: #ffffff;
+  --accent-light: #8cc9d8;
+  --dark: #1c1b18;
+  --dark-2: #2a2824;
+  --dark-ink: #ecebe8;
+  --dark-muted: #b9b3a9;
+  --error: #a02c1c;
+
+  --display: 'Boska', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --text: 'Switzer', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  /* five sizes */
+  --s-small: 0.875rem;
+  --s-ui: 1rem;
+  --s-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --s-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --s-head: clamp(2rem, 1.3rem + 3vw, 4rem);
+  --s-display: clamp(2.6rem, 0.9rem + 5.6vw, 5.75rem);
+
+  --margin: clamp(16px, 3.2vw, 48px);
+  --maxw: 1400px;
+  --gap: clamp(16px, 2vw, 28px);
+  --section: clamp(88px, 11vw, 168px);
+  --radius: 3px;
+  --card-radius: 18px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  color-scheme: light;
+  font-family: var(--text);
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-size: var(--s-body);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.pct-sign {
+  font-family: var(--text);
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-left: 0.06em;
+  vertical-align: 0.62em;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure,
+blockquote,
+ol,
+ul {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 50;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius);
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* ---------- frame ---------- */
+
+.wrap {
+  width: min(100% - 2 * var(--margin), var(--maxw));
+  margin-inline: auto;
+}
+
+.page-pad {
+  padding-top: clamp(32px, 5vw, 72px);
+}
+
+/* The page is a sheet lying over the footer; scrolling slides it up to uncover the back of the card. */
+.sheet {
+  position: relative;
+  z-index: 1;
+  background: var(--ground);
+  padding-bottom: var(--section);
+}
+
+main {
+  display: block;
+}
+
+/* ---------- type ---------- */
+
+.page-title {
+  font-family: var(--display);
+  font-size: var(--s-head);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: var(--display);
+  font-size: var(--s-head);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.block-title {
+  font-family: var(--display);
+  font-size: var(--s-lead);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+
+.lead {
+  font-size: var(--s-lead);
+  line-height: 1.4;
+  max-width: 36em;
+  margin-bottom: 28px;
+}
+
+.muted-note {
+  color: var(--muted);
+  font-size: var(--s-small);
+  line-height: 1.5;
+}
+
+.empty {
+  padding: 48px 0;
+  font-size: var(--s-lead);
+}
+
+.form-error {
+  color: var(--error);
+  font-size: var(--s-small);
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.todo {
+  display: inline-block;
+  padding: 2px 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--text);
+  font-size: var(--s-small);
+  font-weight: 600;
+  border-radius: var(--radius);
+}
+
+.text-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
+  transition: text-decoration-color 0.2s;
+}
+
+.text-link:hover {
+  text-decoration-color: var(--accent);
+}
+
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: var(--radius);
+  font-family: var(--text);
+  font-size: var(--s-ui);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    transform 0.12s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.btn--accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn--accent:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn--ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn--ink:hover:not(:disabled) {
+  background: #34312c;
+}
+
+.btn--plain {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.btn--plain:hover {
+  background: var(--cell);
+}
+
+.btn--small {
+  min-height: 40px;
+  padding: 8px 16px;
+}
+
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+.btn--big {
+  min-height: 56px;
+}
+
+.btn--bar {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+}
+
+/* ---------- top bar ---------- */
+
+.topbar {
+  padding-block: 18px;
+}
+
+.topbar__inner {
+  width: min(100% - 2 * var(--margin), var(--maxw));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-size: var(--s-lead);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  margin-right: auto;
+}
+
+.mark {
+  flex: none;
+  color: var(--ink);
+}
+
+.topbar__nav {
+  display: flex;
+  gap: 24px;
+  margin-right: 8px;
+}
+
+.topbar__nav a {
+  font-size: var(--s-ui);
+  white-space: nowrap;
+  font-weight: 500;
+  text-decoration: none;
+  padding-block: 8px;
+  background-image: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.topbar__nav a:hover {
+  border-bottom-color: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+.topbar__nav a.active {
+  border-bottom-color: var(--accent);
+}
+
+@media (max-width: 620px) {
+  .topbar {
+    padding-block: 12px 4px;
+  }
+  .topbar__inner {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .topbar__nav {
+    order: 3;
+    width: 100%;
+    gap: 20px;
+    margin-right: 0;
+  }
+  .wordmark {
+    gap: 8px;
+  }
+}
+
+/* ---------- footer: the back of the card ---------- */
+
+.curtain {
+  position: relative;
+  z-index: 0;
+  background: var(--surface);
+  padding: 56px var(--margin) 0;
+}
+
+/* As the sheet slides away, the back of the card rises out from under it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .back {
+      animation: uncover linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes uncover {
+  from {
+    transform: translateY(-40px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.back {
+  width: min(100%, 1120px);
+  margin-inline: auto;
+}
+
+.back__edge {
+  display: block;
+  width: 100%;
+  height: 22px;
+  margin-bottom: -1px;
+}
+
+.back__card {
+  background: var(--paper);
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 56px) 20px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr auto;
+  grid-template-areas:
+    'msg links stamp'
+    'imprint imprint imprint';
+  gap: 32px clamp(24px, 4vw, 64px);
+}
+
+.back__message {
+  grid-area: msg;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  max-width: 30em;
+}
+
+.back__signoff {
+  font-family: var(--display);
+  font-size: 2rem;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.back__links {
+  grid-area: links;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.back__links a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent);
+  text-underline-offset: 4px;
+}
+
+.back__links a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.back__stamp {
+  display: block;
+  grid-area: stamp;
+  width: 88px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  padding: 6px;
+  background: var(--paper-2);
+  transform: rotate(3deg);
+}
+
+.back__imprint {
+  grid-area: imprint;
+  text-align: center;
+  font-size: var(--s-small);
+  color: var(--muted);
+  padding-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .back__card {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'msg stamp'
+      'links links'
+      'imprint imprint';
+    gap: 24px 16px;
+  }
+  .back__stamp {
+    width: 64px;
+  }
+}
+
+/* ---------- entrance ---------- */
+
+.rv-on .rv:not(.in) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.rv {
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease);
+  transition-delay: calc(var(--d, 0) * 80ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv {
+    transition: none;
+  }
+}

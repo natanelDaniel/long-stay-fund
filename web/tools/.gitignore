@@ -1,0 +1,5 @@
+# Competition photos (PetFinder.my training set) copied for the browser parity check: never publish.
+parity-images/
+parity-raw/
+# Local production build of the check page (contains copies of the photos and the model).
+.dist-check/

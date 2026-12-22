@@ -1,0 +1,445 @@
+/* ---------- how it works ---------- */
+
+.how__head .lead {
+  max-width: 34em;
+}
+
+.how__model,
+.how__cost {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: start;
+  padding-top: clamp(48px, 6vw, 96px);
+}
+
+.how__cost {
+  padding-top: var(--section);
+}
+
+.how__text {
+  display: grid;
+  gap: 18px;
+  max-width: 38em;
+}
+
+.how__text .section-title {
+  margin-bottom: 8px;
+}
+
+.how__figures {
+  background: var(--paper);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 36px);
+}
+
+.how__figures .muted-note {
+  margin-top: -4px;
+  margin-bottom: 18px;
+}
+
+.figs {
+  display: grid;
+  gap: 10px;
+}
+
+.figs > div {
+  display: grid;
+  grid-template-columns: 7.2em 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 18px;
+  background: var(--paper-2);
+  border-radius: 6px;
+}
+
+.figs__value {
+  font-family: var(--display);
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.figs dd {
+  font-size: var(--s-small);
+  line-height: 1.45;
+}
+
+/* who carries the long waits: three figures across the page */
+
+.how__who {
+  padding-top: var(--section);
+}
+
+.how__who-lead {
+  margin-top: 20px;
+}
+
+/* what 1,000 visitors could raise: three figures, like the long waits above */
+
+.how__funds {
+  padding-top: var(--section);
+}
+
+.how__funds-lead {
+  margin-top: 20px;
+  max-width: 40em;
+}
+
+.how__funds .split {
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.split > div {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: clamp(20px, 3vw, 36px);
+  background: var(--paper);
+  border-radius: 20px;
+}
+
+.split dt {
+  font-family: var(--display);
+  font-size: var(--s-display);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+.split dd {
+  max-width: 20em;
+}
+
+/* the money flow, a row of moments */
+
+.how__money {
+  margin-top: var(--section);
+  padding-block: clamp(64px, 8vw, 120px);
+  background: var(--paper);
+}
+
+.how__money-lead {
+  margin-top: 20px;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: 16px;
+  counter-reset: none;
+}
+
+.flow__step {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flow__title {
+  font-family: var(--display);
+  font-size: var(--s-lead);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.flow__step p {
+  font-size: var(--s-ui);
+  line-height: 1.5;
+}
+
+.flow__pic {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin-top: auto;
+}
+
+.flow__step:nth-child(1) .flow__pic {
+  margin-top: 32px;
+}
+
+.flow__step:nth-child(2) .flow__pic {
+  margin-top: 96px;
+}
+
+.flow__step:nth-child(3) .flow__pic {
+  margin-top: 56px;
+}
+
+.flow__step:nth-child(4) .flow__pic {
+  margin-top: 120px;
+}
+
+.how__demo-note {
+  margin-top: 32px;
+}
+
+/* costs */
+
+.costs {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  border-radius: 20px;
+  overflow: hidden;
+  font-size: var(--s-ui);
+}
+
+.costs th,
+.costs td {
+  text-align: left;
+  padding: 16px 24px;
+  font-weight: 400;
+}
+
+.costs thead th {
+  font-size: var(--s-small);
+  font-weight: 600;
+  padding-top: 24px;
+}
+
+.costs tbody tr + tr th,
+.costs tbody tr + tr td {
+  border-top: 1px solid var(--paper-2);
+}
+
+.costs tfoot th,
+.costs tfoot td {
+  background: var(--paper-2);
+  font-weight: 600;
+  padding-bottom: 20px;
+}
+
+.costs .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* limits */
+
+.how__limits {
+  padding-top: var(--section);
+}
+
+.limits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: 32px;
+}
+
+.limits li {
+  line-height: 1.55;
+}
+
+.limits strong {
+  display: block;
+  font-family: var(--display);
+  font-size: var(--s-lead);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.how__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-top: 48px;
+}
+
+@media (max-width: 900px) {
+  .how__model,
+  .how__cost {
+    grid-template-columns: 1fr;
+  }
+  .flow {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 72vw;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 12px;
+    scrollbar-width: thin;
+  }
+  .flow__step {
+    scroll-snap-align: start;
+  }
+  .flow__step:nth-child(n) .flow__pic {
+    margin-top: 24px;
+  }
+  .flow__step:nth-child(even) .flow__pic {
+    margin-top: 56px;
+  }
+  .limits {
+    grid-template-columns: 1fr;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .figs > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* checking the model: inputs table + calibration chart */
+
+.how__checks {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: start;
+  padding-top: clamp(48px, 6vw, 96px);
+}
+
+.how__checks .costs td.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.how__checks .costs tbody tr:last-child th,
+.how__checks .costs tbody tr:last-child td {
+  font-weight: 600;
+}
+
+.calib {
+  margin: 0;
+  background: var(--paper);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 32px);
+  --mark: #00799a; /* validated: chroma >= 0.1, contrast >= 3:1 on --paper */
+}
+
+.calib__title {
+  font-weight: 600;
+  font-size: var(--s-ui);
+  margin-bottom: 12px;
+}
+
+.calib__plot {
+  position: relative;
+}
+
+.calib svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.calib__grid {
+  stroke: var(--cell);
+  stroke-width: 1;
+}
+
+.calib__tick,
+.calib__axis,
+.calib__ref-label {
+  fill: var(--muted);
+  font-family: var(--text);
+  font-size: 12px;
+}
+
+.calib__axis {
+  font-size: 13px;
+  fill: var(--ink);
+}
+
+.calib__ref {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.calib__line {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.calib__hit {
+  fill: transparent;
+}
+
+.calib__dot {
+  fill: var(--mark);
+  stroke: var(--paper);
+  stroke-width: 2;
+  transition: r 120ms var(--ease);
+}
+
+.calib__pt {
+  cursor: default;
+  outline: none;
+}
+
+.calib__pt:focus-visible .calib__hit {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.calib__tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 14px));
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  background: var(--dark);
+  color: var(--dark-ink);
+  border-radius: 6px;
+  font-size: var(--s-small);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.calib__tip span {
+  color: var(--dark-muted);
+}
+
+.calib__table {
+  margin-top: 12px;
+  font-size: var(--s-small);
+}
+
+.calib__table summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.calib__table table {
+  margin-top: 8px;
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.calib__table th,
+.calib__table td {
+  text-align: right;
+  padding: 4px 8px;
+}
+
+.calib__table th:first-child,
+.calib__table td:first-child {
+  text-align: left;
+}
+
+@media (max-width: 900px) {
+  .how__checks {
+    grid-template-columns: 1fr;
+  }
+}
