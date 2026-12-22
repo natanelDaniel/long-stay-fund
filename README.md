@@ -23,7 +23,7 @@ Funding the pets who wait longest. An entry to the
 | `src/` | The same steps as standalone scripts (used during development), and `make_demo_assets.py`, which builds the demo data (see below) |
 | `web/` | The site: Vite + React + TypeScript. `web/src/ml/predict.ts` is the browser port of the model, `web/src/ml/embed.ts` runs DINOv2-small in onnxruntime-web |
 | `web/tools/` | Developer checks that need files built from the competition data: `predict-parity.mts` (browser vs Python, see below), the embedding checks (`embed-parity.mjs`, `embed-check.html`, reference from `make_parity_ref.py`), and `record-demo.mjs`, which records the demo video, stills and cover from a local build with the demo data (needs Chrome and ffmpeg; narration by Kokoro-82M through `tts_kokoro.py` by default, or the Windows voice with `--tts sapi`). Each file's header says how to run it |
-| `results/` | `local_2026-12-22/`: run log and model card of the run that produced the site's model files (the notebook run locally with 4 threads, reusing the photo embeddings of the Kaggle run `notebook_v5/`); `notebook_v5/`: an earlier Kaggle run, before the vocabulary rule; the rest: earlier development runs |
+| `results/` | `kaggle_v1/`: log and model card of the Kaggle notebook run whose model files the site uses (version 1 of the linked notebook); `notebook_v5/`: an earlier Kaggle run, before the vocabulary rule; the rest: earlier development runs |
 | `research/` | Sourced figures behind the care cost, fundraising and payment/hosting estimates |
 | `writeup/` | The Kaggle writeup and the video script |
 
@@ -71,7 +71,8 @@ deployed. It is never deployed by a Git-connected build of this repository, whic
 
 Run the notebook on Kaggle (with the competition data attached) or locally as above; a local run writes
 everything to `notebook_out/`. With `OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4` (Kaggle's
-4 cores) a local run gives the same boosting rounds and scores as the run behind the site. To put your
+4 cores) and the same photo embeddings, a local run gives the same boosting rounds and scores as the run
+behind the site; embeddings made on another machine can differ slightly for a few photos. To put your
 run's models into the site and check that the browser port gives the same predictions as Python:
 
 ```bash

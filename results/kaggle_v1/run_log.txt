@@ -8,6 +8,9 @@ Age
 3-6 m       0.296  0.285  0.324
 7-12 m      0.421  0.447  0.411
 13+ m       0.385  0.479  0.383
+adopt_train.npz: 14652 of 14993 photos in 1363 s
+adopt_test.npz: 3858 of 3972 photos in 360 s
+paw_train.npz: 9912 of 9912 photos in 967 s
 appeal score: CV RMSE 17.80 vs 20.59 for predicting the mean (corr 0.50)
                share  CV AUC
 Subject Focus  0.028   0.938
@@ -38,14 +41,8 @@ text vocabulary: 43374 terms in >= 3 descriptions, 20591 used by >= 5 rescuers, 
 text vocabulary: 44577 terms in >= 3 descriptions, 20994 used by >= 5 rescuers, 20917 of them with under 80% of their descriptions from one rescuer, 20913 of these ASCII, kept 20000
 text vocabulary: 43883 terms in >= 3 descriptions, 20590 used by >= 5 rescuers, 20503 of them with under 80% of their descriptions from one rescuer, 20499 of these ASCII, kept 20000
 [LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
 boosting rounds: 89
-[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
-[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
-[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
-[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
-[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
-[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
-[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
 [LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
 [LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
 [LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
@@ -109,10 +106,12 @@ photos
 (3, 6]   4649.0  0.444  0.792      0.252
 (6, 40]  1899.0  0.409  0.780      0.174
 [LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
 text vocabulary: 51893 terms in >= 3 descriptions, 24814 used by >= 5 rescuers, 24736 of them with under 80% of their descriptions from one rescuer, 24732 of these ASCII, kept 20000
 {'qwk': np.float64(0.438), 'aucLongStay': np.float64(0.791), 'brierLongStay': np.float64(0.1578), 'brierPrior': np.float64(0.2016), 'daysMae': 30.0, 'daysMaePrior': 35.5}
-{'image_model.json': '0.05 MB', 'model_card.json': '0.00 MB', 'photo_heads.json': '0.25 MB', 'text_model.json': '1.00 MB', 'trees.json': '0.88 MB'}
-goal lowered by the well-presented cap for 72% of test pets
+{'text_model.json': '1.00 MB', 'trees.json': '0.88 MB', 'photo_heads.json': '0.25 MB', 'image_model.json': '0.05 MB', 'model_card.json': '0.00 MB'}
+goal lowered by the well-presented cap for 72% of test pets, by 8% on average
+a well-presented listing goes with 3.1 fewer expected days on average, 8.5 for the worst-listed quarter
     PetID  pLongStay  expectedDays  careGoalRM                                                                                                        reasons
 074b67ec2       0.82         86.96         225                   No photo in the listing|Listed by an individual rescuer|Older pets wait longer (2 years old)
 d49c7fc09       0.82         87.62         273 Dogs with a similar look have waited longer|Older pets wait longer (2 years old)|Has an adoption fee (RM 1000)
@@ -124,5 +123,4 @@ test pets: 3972; predicted long stay (p >= 0.5): 772 (19%)
 care goal, all pets: RM 588,394; long-stay pets only: RM 173,168
 one-week sponsorship = RM 23; long-stay goals = 7,496 sponsored weeks
 parity fixtures: 120 synthetic listings, 15 without a photo
-outputs: ['adopt_test.npz', 'adopt_train.npz', 'demo_predictions.csv', 'models', 'paw_train.npz', 'predict_fixtures.json', 'run_log_local.txt']
-exit 0
+outputs: ['__notebook__.ipynb', 'models', 'predict_fixtures.json']
