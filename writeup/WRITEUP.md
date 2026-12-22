@@ -16,7 +16,7 @@ listings without a photo, **62%**.
 **Long Stay Fund** ([live demo](https://long-stay-fund.vercel.app)) turns one prediction, *how long will this pet wait?*, into
 funding and help:
 
-1. **A feed ranked by need.** Donors see the pets most likely to wait longest first. Each pet has a
+1. **A feed ranked by need.** Donors see the pets in greatest need first. Each pet has a
    **care goal**: its expected days in care (within the first 100 days) times the daily cost of care,
    RM 3.30 (about RM 100 a month, from Malaysian rescue figures). Donors sponsor a week (RM 23),
    a month (RM 99) or any amount. Each pet page says in plain words why the wait may be long
@@ -43,11 +43,12 @@ funding and help:
 
 **Safeguards against abuse**
 
-- **No reward for a worse listing.** Because the goal grows with the expected wait, a rescuer could
-  try to raise it with fewer photos, a poor photo or a high fee. So the goal and the feed ranking
-  use the *lower* of two predictions: the listing as it is, and the same pet with a well-presented
-  listing (4+ photos, 80+ words, a name, no fee, a clear photo). Who the pet is (age, size, health,
-  looks) still counts; how it was listed does not. This lowers 72% of goals, by 8% on average. <!-- metrics -->
+- **No listing gets a bigger goal than a standard one.** Because the goal grows with the expected
+  wait, a rescuer could try to raise it with fewer photos, a poor photo or a high fee. So the goal and
+  the feed ranking use the *lower* of two predictions: the listing as it is, and the same pet with a
+  standard listing (5 photos, 80 words, a name, no fee or video, a typical clear photo). Photos,
+  description, name, fee and videos cannot move the second one. This lowers 58% of goals, by 20% on
+  average. <!-- metrics -->
 - **Confirmed gifts only** (production design): a gift counts toward a goal once the rescuer
   confirms it arrived, so fake "I paid" clicks and bots cannot fill a progress bar, and a full goal
   closes, so no pet is over-funded. The demo already limits each device to 5 simulated gifts a day
@@ -121,7 +122,7 @@ assumptions in view:
   the money raised reaches the animals in every case.
 - **Not counted:** monthly sponsors (27% of online revenue in M+R; 71% still give after a year), and
   shorter stays from better listings. For the worst-listed quarter of pets, the model links a
-  well-presented listing with about 8.5 fewer days in care (3.1 on average): an association in
+  better listing with about 8.5 fewer days in care (3.1 on average): an association in
   past data, not a promise. <!-- metrics -->
 
 **The test we would run with PetFinder.my:** half of visitors see the need-ranked feed with care

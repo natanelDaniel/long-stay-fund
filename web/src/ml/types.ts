@@ -46,9 +46,9 @@ export interface Prediction {
   classProbs: [number, number, number, number, number] // P(adopted same day, 1-7 d, 8-30 d, 31-90 d, not within 100 d)
   pLongStay: number // P(not adopted within 100 days)
   expectedDays: number // expected days in care within the first 100 days (this listing as it is)
-  goalDays: number // days the care goal is based on: min(expectedDays, days for a well-presented listing)
+  goalDays: number // days the care goal is based on: min(expectedDays, days for the same pet with the standard listing)
   careGoalRM: number // goalDays * DAILY_COST_RM, rounded to whole RM
-  needScore: number // feed ranking score: min(pLongStay, pLongStay for a well-presented listing)
+  needScore: number // feed ranking score: min(pLongStay, pLongStay for the same pet with the standard listing)
   photo: PhotoReport | null // null when there is no photo
 }
 

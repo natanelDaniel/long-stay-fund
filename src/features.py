@@ -82,25 +82,34 @@ def photo_head_features(emb: np.ndarray, found: np.ndarray, heads: dict) -> pd.D
     return out
 
 
-def presented_well(X: pd.DataFrame, quantity, found, photo_defaults: dict) -> pd.DataFrame:
-    """The same pet with a well-presented listing (mirrors presentedWell in predict.ts).
+# The features a listing controls. The standard listing gives each of them one fixed value per pet type.
+LISTING_CONTROLLED = ["Fee", "VideoAmt", "PhotoAmt", "desc_words", "has_name", "text_score", "image_score"] + PHOTO_COLS
 
-    Care goals and feed ranking use min(as listed, presented well), so a weaker listing can
-    never raise a pet's goal or its place in the feed.
+
+def standard_reference(X: pd.DataFrame, found) -> dict:
+    """The standard listing for dogs ("1") and cats ("2"), as in the notebook: 5 photos, 80 words, a
+    name, no fee or video, and the median text and photo features of the training listings that meet
+    every listing-doctor target (5+ photos, 60+ words, a name, no fee, a main photo that passes every
+    photo check). X must hold out-of-fold text and image scores."""
+    found = pd.Series(np.asarray(found, dtype=bool), index=X.index)
+    passes = (found & (X.p_face >= 0.5) & (X.p_eyes >= 0.5) & (X.p_near >= 0.5) & (X.p_collage < 0.5)
+              & (X.p_info < 0.5) & ((X.Quantity != 1) | (X.p_group < 0.5)))
+    target = passes & (X.PhotoAmt >= 5) & (X.desc_words >= 60) & (X.has_name == 1) & (X.Fee == 0)
+    fixed = {"Fee": 0.0, "VideoAmt": 0.0, "PhotoAmt": 5.0, "desc_words": 80.0, "has_name": 1.0}
+    return {str(t): {**fixed, **{c: float(X.loc[target & (X.Type == t), c].median())
+                                 for c in LISTING_CONTROLLED if c not in fixed}} for t in (1, 2)}
+
+
+def standard_listing(X: pd.DataFrame, reference: dict) -> pd.DataFrame:
+    """The same pet with the standard listing (mirrors standardListing in predict.ts).
+
+    Every listing-controlled feature takes the reference value for the pet's type, so nothing in the
+    listing can move this prediction. Care goals and feed ranking use min(as listed, standard listing):
+    no listing can give a pet a bigger goal or a higher feed score than the standard listing would.
     """
     out = X.copy()
-    out["PhotoAmt"] = np.maximum(out["PhotoAmt"], 4)
-    out["desc_words"] = np.maximum(out["desc_words"], 80)
-    out["has_name"] = 1.0
-    out["Fee"] = 0.0
-    no_photo = ~np.asarray(found, dtype=bool)
-    for k, v in photo_defaults.items():
-        out.loc[no_photo, k] = v
-    out["p_face"] = np.maximum(out["p_face"], 0.9)
-    out["p_eyes"] = np.maximum(out["p_eyes"], 0.85)
-    out["p_near"] = np.maximum(out["p_near"], 0.9)
-    out["p_collage"] = np.minimum(out["p_collage"], 0.05)
-    out["p_info"] = np.minimum(out["p_info"], 0.05)
-    single = np.asarray(quantity) == 1
-    out.loc[single, "p_group"] = np.minimum(out.loc[single, "p_group"], 0.05)
+    for t, ref in reference.items():
+        rows = out.Type == float(t)
+        for k, v in ref.items():
+            out.loc[rows, k] = v
     return out

@@ -21,7 +21,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from sklearn.linear_model import Ridge  # noqa: E402
 
-from features import FEATURES, listing_features, photo_head_features, presented_well, text_tfidf  # noqa: E402
+from features import FEATURES, listing_features, photo_head_features, standard_listing, text_tfidf  # noqa: E402
 from parity_fixtures import fixture_records, synthetic_listings  # noqa: E402
 
 train_csv, dino_npz, heads_json, model_txt, models_dir, tools_dir = sys.argv[1:7]
@@ -59,9 +59,9 @@ X["image_score"] = np.where(has_s, img_ridge.predict((emb_s.astype(np.float64) -
 X = X[FEATURES].astype(float)
 booster = lgb.Booster(model_file=model_txt)
 probs = booster.predict(X)
-photo_defaults = json.load(open(os.path.join(models_dir, "trees.json")))["photo_defaults"]
-good_probs = booster.predict(presented_well(X, rows.Quantity.values, has_s, photo_defaults))
-fixtures = fixture_records(rows, emb_s, has_s, X, probs, good_probs)
+reference = json.load(open(os.path.join(models_dir, "standard_listing.json")))
+standard_probs = booster.predict(standard_listing(X, reference))
+fixtures = fixture_records(rows, emb_s, has_s, X, probs, standard_probs)
 json.dump(fixtures, open(os.path.join(tools_dir, "predict_fixtures.json"), "w", encoding="utf-8"), ensure_ascii=False)
 sizes = {f: os.path.getsize(os.path.join(models_dir, f)) // 1024 for f in ("trees.json", "text_model.json", "image_model.json")}
 print(f"exported at full precision; sizes KB {sizes}; fixtures {len(fixtures)} (synthetic)")

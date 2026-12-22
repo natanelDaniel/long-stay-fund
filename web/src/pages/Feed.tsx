@@ -52,7 +52,7 @@ export function Feed() {
             </h1>
             <p className="hero__lead rv" style={{ ['--d' as string]: 1 }}>
               Fund their care while they wait. A model trained on 15,000 past PetFinder.my listings estimates how long
-              each pet will stay in care, and the pets likely to wait longest come first.
+              each pet will stay in care, and the pets in greatest need come first.
             </p>
             <dl className="facts rv" style={{ ['--d' as string]: 2 }}>
               <div>
@@ -72,7 +72,7 @@ export function Feed() {
             </dl>
             <div className="hero__actions rv" style={{ ['--d' as string]: 3 }}>
               <a href="#feed" className="btn btn--accent">
-                Meet the pets waiting longest
+                Meet the pets who need help most
               </a>
               <Link to="/list" className="text-link">
                 I am a rescuer
@@ -87,13 +87,13 @@ export function Feed() {
         <div className="feed__head rv">
           <div>
             <h2 id="feed-title" className="section-title">
-              Who is waiting longest
+              Who needs help most
             </h2>
             <p className="feed__count" aria-live="polite">
               {demoStatus === 'loading'
                 ? 'Loading the pets…'
                 : demoStatus === 'ready' || list.length > 0
-                  ? `${plural(list.length, noun)}, ranked by the chance of waiting more than 100 days, even with a well-presented listing.`
+                  ? `${plural(list.length, noun)}, ranked by the chance of waiting more than 100 days, capped at the chance with a standard listing.`
                   : 'No demo pets to show.'}
             </p>
           </div>

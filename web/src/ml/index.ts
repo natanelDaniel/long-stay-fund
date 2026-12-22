@@ -3,7 +3,8 @@
 // Loading is split so donors never wait for the model:
 //   loadModels()    small: breed/colour/state names (needed by the listing form)
 //   loadPredictor() large (a few MB, fetched once and cached by the browser): trees, text and
-//                   photo models. Call it on the listing page before predict()/whatIf().
+//                   photo models, and the standard listing that caps care goals. Call it on the
+//                   listing page before predict()/whatIf().
 //   embedImage()    loads the 24.5 MB image model on first use (rescuer photo upload only).
 // The names (models/labels.json) and the demo pets (demo/) are built from the competition data by
 // src/make_demo_assets.py and are not in the public repository: a clone gets MissingFileError for them.
@@ -48,8 +49,9 @@ export function loadPredictor(): Promise<void> {
     getJson<Models['text']>('/models/text_model.json'),
     getJson<Models['image']>('/models/image_model.json'),
     getJson<Models['heads']>('/models/photo_heads.json'),
-  ]).then(([trees, text, image, heads]) => {
-    models = prepareModels({ trees, text, image, heads })
+    getJson<Models['standard']>('/models/standard_listing.json'),
+  ]).then(([trees, text, image, heads, standard]) => {
+    models = prepareModels({ trees, text, image, heads, standard })
   })
   predictorLoading.catch(() => (predictorLoading = null)) // allow a retry after a network error
   return predictorLoading

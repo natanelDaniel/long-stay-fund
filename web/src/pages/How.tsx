@@ -45,7 +45,7 @@ export function How() {
   const steps = [
     {
       title: 'You choose a pet',
-      text: 'The feed puts the pets most likely to wait over 100 days first. Pick one, and an amount: a week, a month, or your own.',
+      text: 'The feed ranks pets by their chance of waiting over 100 days, capped at the chance with a standard listing. Pick one, and an amount: a week, a month, or your own.',
     },
     {
       title: 'You scan the rescuer’s QR',
@@ -69,7 +69,7 @@ export function How() {
       <header className="how__head wrap page-pad">
         <h1 className="page-title">How Long Stay Fund works</h1>
         <p className="lead">
-          A model reads each listing and estimates how long the pet will wait. The feed puts the longest waits first, and
+          A model reads each listing and estimates how long the pet will wait. The feed puts the greatest need first, and
           donors pay rescuers directly for the days of care that wait will cost.
         </p>
       </header>
@@ -93,10 +93,10 @@ export function How() {
             day, sets each pet’s care goal.
           </p>
           <p>
-            Both numbers are also worked out for the same pet in a well-presented listing (four or more photos, 80 or more
-            words, a name, no fee and a clear photo), and we use the lower of the two. This guards against abuse: a weaker
-            listing never moves a pet up the feed or earns a bigger goal, so the money follows the pet, not how it was
-            photographed.
+            Both numbers are also worked out for the same pet with a standard listing: five photos, an 80-word
+            description, a name, no fee or video, and a typical clear photo. Photos, description, name, fee and videos
+            cannot change that second prediction. We use the lower of the two, so a weaker listing never earns a pet a
+            bigger goal, or a higher place in the feed, than the standard listing would.
           </p>
           <p>It runs in the rescuer’s browser. Nothing typed in the listing doctor is sent to a server.</p>
         </div>
@@ -351,7 +351,7 @@ export function How() {
         </h2>
         <ul className="limits">
           <li>
-            <strong>It repeats past tastes.</strong> It learns from who was adopted before, so it rates older, plainer and
+            <strong>It repeats past tastes.</strong> It learns from who was adopted before, so it rates older and
             mixed-breed pets as slower. We use that to send them more help, never to hide them.
           </li>
           <li>

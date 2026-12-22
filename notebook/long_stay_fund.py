@@ -328,11 +328,42 @@ def listing_features(df):
     return out
 
 
-def presented_well(X: pd.DataFrame, quantity, found, photo_defaults: dict) -> pd.DataFrame:
-    """The same pet with a well-presented listing (mirrors presentedWell in predict.ts).
+# The features a listing controls. The standard listing gives each of them one fixed value per pet type.
+LISTING_CONTROLLED = ["Fee", "VideoAmt", "PhotoAmt", "desc_words", "has_name", "text_score", "image_score"] + PHOTO_COLS
 
-    Care goals and feed ranking use min(as listed, presented well), so a weaker listing can
-    never raise a pet's goal or its place in the feed.
+
+def standard_reference(X: pd.DataFrame, found) -> dict:
+    """The standard listing for dogs ("1") and cats ("2"): 5 photos, 80 words, a name, no fee or video,
+    and the median text and photo features of the training listings that meet every listing-doctor
+    target (5+ photos, 60+ words, a name, no fee, a main photo that passes every photo check)."""
+    found = pd.Series(np.asarray(found, dtype=bool), index=X.index)
+    passes = (found & (X.p_face >= 0.5) & (X.p_eyes >= 0.5) & (X.p_near >= 0.5) & (X.p_collage < 0.5)
+              & (X.p_info < 0.5) & ((X.Quantity != 1) | (X.p_group < 0.5)))
+    target = passes & (X.PhotoAmt >= 5) & (X.desc_words >= 60) & (X.has_name == 1) & (X.Fee == 0)
+    fixed = {"Fee": 0.0, "VideoAmt": 0.0, "PhotoAmt": 5.0, "desc_words": 80.0, "has_name": 1.0}
+    return {str(t): {**fixed, **{c: float(X.loc[target & (X.Type == t), c].median())
+                                 for c in LISTING_CONTROLLED if c not in fixed}} for t in (1, 2)}
+
+
+def standard_listing(X: pd.DataFrame, reference: dict) -> pd.DataFrame:
+    """The same pet with the standard listing (mirrors standardListing in predict.ts).
+
+    Every listing-controlled feature takes the reference value for the pet's type, so nothing in the
+    listing can move this prediction. Care goals and feed ranking use min(as listed, standard listing):
+    no listing can give a pet a bigger goal or a higher feed score than the standard listing would.
+    """
+    out = X.copy()
+    for t, ref in reference.items():
+        rows = out.Type == float(t)
+        for k, v in ref.items():
+            out.loc[rows, k] = v
+    return out
+
+
+def better_listing(X: pd.DataFrame, quantity, found, photo_defaults: dict) -> pd.DataFrame:
+    """The same listing made better: 4+ photos, 80+ words, a name, no fee and a clear main photo.
+
+    Used only for the estimate of shorter stays from better listings. Care goals use standard_listing.
     """
     out = X.copy()
     out["PhotoAmt"] = np.maximum(out["PhotoAmt"], 4)
@@ -544,6 +575,9 @@ os.makedirs(os.path.join(OUT, "models"), exist_ok=True)
 photo_defaults = {c: float(X.loc[F_tr, c].median()) for c in ["image_score"] + PHOTO_COLS}  # for the "add a photo" what-if
 json.dump({"features": FEATURES, "num_class": 5, "class_days": CLASS_DAYS.tolist(), "trees": trees,
            "photo_defaults": photo_defaults}, open(os.path.join(OUT, "models", "trees.json"), "w"), separators=(",", ":"))
+reference = standard_reference(X, F_tr)  # the standard listing behind every care goal (out-of-fold text and image scores)
+json.dump(reference, open(os.path.join(OUT, "models", "standard_listing.json"), "w", newline="\n"), indent=1)
+print({t: {k: round(v, 3) for k, v in r.items()} for t, r in reference.items()})
 json.dump({"terms": sorted(vec.vocabulary_, key=vec.vocabulary_.get), "idf": vec.idf_.tolist(),
            "w": text_ridge.coef_.tolist(), "b": float(text_ridge.intercept_)},
           open(os.path.join(OUT, "models", "text_model.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -588,18 +622,21 @@ pt = final.predict(Xt)
 contrib = final.predict(Xt, pred_contrib=True)[:, 4 * (len(FEATURES) + 1):5 * (len(FEATURES) + 1) - 1]
 DAILY_COST_RM = 3.3  # ~RM100 per animal per month in Malaysian rescues (SPCA KK, Save The Strays, Furry Friends Farm)
 demo = pd.DataFrame({"PetID": test.PetID, "pLongStay": pt[:, 4], "expectedDays": pt @ CLASS_DAYS})
-# Anti-gaming: the care goal and the feed ranking use the lower of "as listed" and "presented
-# well", so making a listing worse can never raise a pet's goal or its place in the feed.
-pt_good = final.predict(presented_well(Xt, test.Quantity.values, F_te, photo_defaults))
-goal_days = np.minimum(demo.expectedDays.values, pt_good @ CLASS_DAYS)
+# Anti-gaming: the care goal and the feed ranking use the lower of "as listed" and "the same pet with
+# the standard listing", which nothing in the listing can move. So no listing can give a pet a bigger
+# goal or a higher feed score than the standard listing would.
+pt_std = final.predict(standard_listing(Xt, reference))
+goal_days = np.minimum(demo.expectedDays.values, pt_std @ CLASS_DAYS)
 demo["careGoalRM"] = (goal_days * DAILY_COST_RM).round().astype(int)
-demo["needScore"] = np.minimum(pt[:, 4], pt_good[:, 4])
+demo["needScore"] = np.minimum(pt[:, 4], pt_std[:, 4])
 cut_days = demo.expectedDays.values - goal_days  # never negative
 lowered = cut_days > 0.5
-print(f"goal lowered by the well-presented cap for {lowered.mean():.0%} of test pets, "
+print(f"goal lowered by the standard-listing cap for {lowered.mean():.0%} of test pets, "
       f"by {(cut_days / demo.expectedDays.values)[lowered].mean():.0%} on average")
-print(f"a well-presented listing goes with {cut_days.mean():.1f} fewer expected days on average, "
-      f"{cut_days[cut_days >= np.quantile(cut_days, 0.75)].mean():.1f} for the worst-listed quarter")
+saved = np.maximum(demo.expectedDays.values - final.predict(better_listing(Xt, test.Quantity.values, F_te, photo_defaults))
+                   @ CLASS_DAYS, 0)
+print(f"a better listing goes with {saved.mean():.1f} fewer expected days on average, "
+      f"{saved[saved >= np.quantile(saved, 0.75)].mean():.1f} for the worst-listed quarter")
 
 
 def age_text(m):
@@ -663,7 +700,8 @@ print(show[["PetID", "pLongStay", "expectedDays", "careGoalRM", "reasons"]].roun
 # %% [markdown]
 # ### The care-goal maths
 #
-# A pet's care goal is its expected days in care (first 100 days) times the daily cost of care.
+# A pet's care goal is its expected days in care (first 100 days, never more than with the standard
+# listing) times the daily cost of care.
 # Below: what fully funding the care of the test-set pets would take, and how many sponsorships
 # of one week each that is. The writeup turns this into a monthly fundraising estimate with
 # published donation benchmarks.
@@ -730,7 +768,7 @@ Xs["text_score"] = text_ridge.predict(vec.transform(syn.Description.fillna("")))
 Xs["image_score"] = np.where(has_photo, img_ridge.predict((E_syn.astype(np.float64) - Z_mu) / Z_sd), np.nan)
 Xs = Xs[FEATURES].astype(float)
 probs = final.predict(Xs)
-good_probs = final.predict(presented_well(Xs, syn.Quantity.values, has_photo, photo_defaults))
+standard_probs = final.predict(standard_listing(Xs, reference))
 raw_cols = ["Type", "Name", "Age", "Breed1", "Breed2", "Gender", "Color1", "Color2", "Color3", "MaturitySize", "FurLength",
             "Vaccinated", "Dewormed", "Sterilized", "Health", "Quantity", "Fee", "State", "VideoAmt", "PhotoAmt", "Description"]
 
@@ -742,7 +780,7 @@ def plain(v):
 fixtures = [{"raw": {c: plain(syn.at[j, c]) for c in raw_cols}, "rescuer_count": float(rescuer_syn[j]),
              "embedding": E_syn[j].astype(float).tolist() if has_photo[j] else None,
              "expected": {"features": [None if np.isnan(v) else float(v) for v in Xs.iloc[j].values],
-                          "probs": probs[j].tolist(), "good_probs": good_probs[j].tolist()}} for j in range(N_FIX)]
+                          "probs": probs[j].tolist(), "standard_probs": standard_probs[j].tolist()}} for j in range(N_FIX)]
 json.dump(fixtures, open(os.path.join(OUT, "predict_fixtures.json"), "w", encoding="utf-8"), ensure_ascii=False)
 print(f"parity fixtures: {N_FIX} synthetic listings, {(~has_photo).sum()} without a photo")
 print("outputs:", sorted(os.listdir(OUT)))

@@ -59,8 +59,8 @@ export function DataProvider({ children }: { children: ReactNode }) {
       const r = raised.get(p.id) ?? 0
       return { ...p, raisedRM: r, funded: r >= p.careGoalRM, mine: mineIds.has(p.id) }
     })
-    // Need first: pets whose care is not yet covered, then the highest needScore: the chance of a long stay
-    // judged as if the listing were well presented, so a weaker listing never moves a pet up the feed.
+    // Need first: pets whose care is not yet covered, then the highest needScore: the chance of a long stay,
+    // capped at the chance for the same pet with the standard listing, so no listing ranks a pet above that.
     // (Listings saved by an older version of this page have no needScore; they fall back to pLongStay.)
     const need = (p: DemoPet) => (Number.isFinite(p.needScore) ? p.needScore : p.pLongStay)
     pets.sort((a, b) => Number(a.funded) - Number(b.funded) || need(b) - need(a) || b.pLongStay - a.pLongStay)

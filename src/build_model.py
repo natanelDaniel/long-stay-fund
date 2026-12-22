@@ -24,7 +24,8 @@ from sklearn.linear_model import Ridge  # noqa: E402
 from sklearn.metrics import brier_score_loss, cohen_kappa_score, log_loss, roc_auc_score  # noqa: E402
 from sklearn.model_selection import StratifiedGroupKFold  # noqa: E402
 
-from features import CATS, CLASS_DAYS, FEATURES, listing_features, photo_head_features, text_tfidf  # noqa: E402
+from features import (CATS, CLASS_DAYS, FEATURES, listing_features, photo_head_features, standard_listing,  # noqa: E402
+                      standard_reference, text_tfidf)
 from parity_fixtures import fixture_records, synthetic_listings  # noqa: E402
 
 train_csv, dino_npz, heads_json, models_dir, report_dir = sys.argv[1:6]
@@ -157,6 +158,8 @@ photo_defaults = {c: float(X.loc[found, c].median()) for c in photo_cols}  # "ty
 json.dump({"features": FEATURES, "num_class": 5, "class_days": CLASS_DAYS.tolist(), "trees": trees,
            "photo_defaults": photo_defaults, "cv": cv["multi"], "n_train": int(len(df))},
           open(os.path.join(models_dir, "trees.json"), "w"), separators=(",", ":"))
+reference = standard_reference(X, found)  # the standard listing behind every care goal
+json.dump(reference, open(os.path.join(models_dir, "standard_listing.json"), "w", newline="\n"), indent=1)
 final.save_model(os.path.join(report_dir, "final_multiclass.txt"))
 json.dump(cv, open(os.path.join(report_dir, "cv.json"), "w"), indent=1)
 
@@ -168,7 +171,7 @@ xs = pd.concat([listing_features(rows, rows.rescuer_count), photo_head_features(
 xs["text_score"] = text_ridge.predict(vec.transform(rows.Description.fillna("")))
 xs["image_score"] = np.where(has_s, img_ridge.predict((emb_s.astype(np.float64) - emb_mu) / emb_sd), np.nan)
 xs = xs[FEATURES].astype(float)
-fixtures = fixture_records(rows, emb_s, has_s, xs, final.predict(xs))
+fixtures = fixture_records(rows, emb_s, has_s, xs, final.predict(xs), final.predict(standard_listing(xs, reference)))
 tools_dir = os.path.join(os.path.dirname(models_dir.rstrip("/\\")), "..", "tools")
 os.makedirs(tools_dir, exist_ok=True)
 json.dump(fixtures, open(os.path.join(tools_dir, "predict_fixtures.json"), "w", encoding="utf-8"), ensure_ascii=False)

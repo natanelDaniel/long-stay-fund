@@ -302,7 +302,7 @@ function ListingDoctor({ model, retry }: { model: ModelState; retry: () => void 
               )}
             </Field>
           </div>
-          <Seg label="Sex" value={input.gender} options={[[1, 'Male'], [2, 'Female'], [3, 'A group']]} onChange={(v) => set('gender', v as ListingInput['gender'])} />
+          <Seg label="Sex" value={input.gender} options={[[1, 'Male'], [2, 'Female'], [3, 'A group']]} onChange={(v) => setInput((s) => ({ ...s, gender: v as ListingInput['gender'], quantity: v === 3 ? Math.max(2, s.quantity) : 1 }))} />
           {input.gender === 3 && (
             <Field label="How many pets in this listing">
               {(id) => <input id={id} type="number" min={2} max={20} value={input.quantity} onChange={(e) => set('quantity', clampInt(e.target.value, 2, 20))} />}
@@ -513,7 +513,7 @@ const Results = memo(function Results({
         </div>
       </dl>
       {prediction.expectedDays - prediction.goalDays >= 1 && (
-        <p className="results__goalnote">The care goal assumes a well-presented listing, so a weaker listing never earns a bigger goal.</p>
+        <p className="results__goalnote">The care goal is capped at what this pet would get with a standard listing, so a weaker listing can’t raise it above that.</p>
       )}
 
       <div className="speed">

@@ -48,7 +48,7 @@ export function PetPage() {
   const src = photoSrc(pet.photo)
   const more = pets.filter((p) => p.id !== pet.id && !p.funded).slice(0, 3)
   const days = Math.round(pet.expectedDays)
-  // The goal can cover fewer days than the expected stay: it assumes a well-presented listing.
+  // The goal can cover fewer days than the expected stay: it is capped at the same pet with the standard listing.
   const goalDays = Math.round(pet.careGoalRM / DAILY_COST_RM)
   const goalBelowStay = pet.expectedDays - pet.careGoalRM / DAILY_COST_RM >= 1
 
@@ -120,7 +120,7 @@ export function PetPage() {
             <WeekCells raisedRM={pet.raisedRM} careGoalRM={pet.careGoalRM} size="lg" />
             <p className="muted-note">
               {rm(pet.careGoalRM)} covers about {plural(goalDays, 'day')} of food and care at RM {DAILY_COST_RM.toFixed(2)} a day.
-              {goalBelowStay && ' The care goal assumes a well-presented listing, so a weaker listing never earns a bigger goal.'}
+              {goalBelowStay && ' The care goal is capped at what this pet would get with a standard listing, so a weaker listing can’t raise it above that.'}
             </p>
           </section>
 

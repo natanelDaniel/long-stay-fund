@@ -1,0 +1,129 @@
+adoption train (14993, 24), test (3972, 23), pawpularity (9912, 14)
+AdoptionSpeed shares: {0: 0.027, 1: 0.206, 2: 0.269, 3: 0.217, 4: 0.28}
+long stay (not adopted in 100 days): 28.0%
+mean age (months) by vaccinated (1 yes, 2 no, 3 not sure): {1: 16.3, 2: 4.3, 3: 15.7}
+Vaccinated      1      2      3
+Age                            
+0-2 m       0.165  0.157  0.249
+3-6 m       0.296  0.285  0.324
+7-12 m      0.421  0.447  0.411
+13+ m       0.385  0.479  0.383
+appeal score: CV RMSE 17.80 vs 20.59 for predicting the mean (corr 0.50)
+               share  CV AUC
+Subject Focus  0.028   0.938
+Eyes           0.773   0.876
+Face           0.904   0.932
+Near           0.862   0.962
+Action         0.010   0.840
+Accessory      0.068   0.922
+Group          0.129   0.972
+Collage        0.050   0.982
+Human          0.166   0.978
+Occlusion      0.172   0.965
+Info           0.061   0.944
+Blur           0.070   0.869
+    trait  share of photos  long stay if present  if absent  diff (pp)  diff, pets <= 3 months (pp)
+     face            0.900                 0.268      0.309     -4.135                       -4.884
+     eyes            0.733                 0.264      0.295     -3.114                       -4.438
+     near            0.849                 0.263      0.321     -5.739                       -7.611
+  collage            0.054                 0.350      0.267      8.224                       11.232
+     info            0.037                 0.377      0.268     10.920                       12.432
+    group            0.141                 0.292      0.269      2.349                        5.450
+    human            0.168                 0.230      0.280     -5.085                        0.435
+     blur            0.057                 0.261      0.273     -1.176                        0.326
+occlusion            0.185                 0.247      0.278     -3.107                        2.150
+text vocabulary: 42643 terms in >= 3 descriptions, 20081 used by >= 5 rescuers, 20021 of them with under 80% of their descriptions from one rescuer, 20019 of these ASCII, kept 20000
+text vocabulary: 43549 terms in >= 3 descriptions, 20702 used by >= 5 rescuers, 20662 of them with under 80% of their descriptions from one rescuer, 20660 of these ASCII, kept 20000
+text vocabulary: 43374 terms in >= 3 descriptions, 20591 used by >= 5 rescuers, 20515 of them with under 80% of their descriptions from one rescuer, 20513 of these ASCII, kept 20000
+text vocabulary: 44577 terms in >= 3 descriptions, 20994 used by >= 5 rescuers, 20917 of them with under 80% of their descriptions from one rescuer, 20913 of these ASCII, kept 20000
+text vocabulary: 43883 terms in >= 3 descriptions, 20590 used by >= 5 rescuers, 20503 of them with under 80% of their descriptions from one rescuer, 20499 of these ASCII, kept 20000
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+boosting rounds: 89
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+                        inputs   QWK  long-stay AUC  long-stay Brier
+               age + type only 0.232          0.646            0.191
+            all listing fields 0.380          0.747            0.170
+     + rescuer's listing count 0.394          0.770            0.164
+            + description text 0.398          0.770            0.164
+             + photo embedding 0.433          0.787            0.159
++ photo-quality checks (final) 0.438          0.791            0.158
+
+constant-guess Brier 0.2016
+multiclass log loss 1.323 vs 1.465 for class shares
+expected days, mean abs error 30.0 vs 35.5 for a single guess
+
+by Type:
+        pets    QWK    AUC  long stay
+Type                                 
+1     8132.0  0.435  0.791      0.297
+2     6861.0  0.422  0.789      0.260
+
+by age:
+             pets    QWK    AUC  long stay
+age                                       
+(-1, 2]    5986.0  0.355  0.786      0.167
+(2, 6]     4228.0  0.372  0.745      0.294
+(6, 12]    1997.0  0.391  0.741      0.426
+(12, 36]   1824.0  0.450  0.755      0.428
+(36, 300]   958.0  0.438  0.779      0.340
+
+by rescuer:
+               pets    QWK    AUC  long stay
+rescuer                                     
+(0, 1]       3783.0  0.393  0.742      0.437
+(1, 5]       3836.0  0.434  0.764      0.302
+(5, 20]      3015.0  0.422  0.779      0.204
+(20, 100]    2725.0  0.447  0.783      0.213
+(100, 1000]  1634.0  0.360  0.759      0.116
+
+by photos:
+           pets    QWK    AUC  long stay
+photos                                  
+(-1, 0]   341.0  0.167  0.722      0.625
+(0, 1]   3075.0  0.401  0.756      0.328
+(1, 3]   5029.0  0.454  0.791      0.293
+(3, 6]   4649.0  0.444  0.792      0.252
+(6, 40]  1899.0  0.409  0.780      0.174
+[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero
+text vocabulary: 51893 terms in >= 3 descriptions, 24814 used by >= 5 rescuers, 24736 of them with under 80% of their descriptions from one rescuer, 24732 of these ASCII, kept 20000
+{'1': {'Fee': 0.0, 'VideoAmt': 0.0, 'PhotoAmt': 5.0, 'desc_words': 80.0, 'has_name': 1.0, 'text_score': 2.578, 'image_score': 2.637, 'paw_score': 39.641, 'p_subject_focus': 0.003, 'p_eyes': 0.881, 'p_face': 0.991, 'p_near': 0.995, 'p_action': 0.002, 'p_accessory': 0.019, 'p_group': 0.009, 'p_collage': 0.004, 'p_human': 0.028, 'p_occlusion': 0.028, 'p_info': 0.014, 'p_blur': 0.029}, '2': {'Fee': 0.0, 'VideoAmt': 0.0, 'PhotoAmt': 5.0, 'desc_words': 80.0, 'has_name': 1.0, 'text_score': 2.414, 'image_score': 2.371, 'paw_score': 33.489, 'p_subject_focus': 0.004, 'p_eyes': 0.927, 'p_face': 0.995, 'p_near': 0.995, 'p_action': 0.003, 'p_accessory': 0.016, 'p_group': 0.01, 'p_collage': 0.002, 'p_human': 0.012, 'p_occlusion': 0.015, 'p_info': 0.012, 'p_blur': 0.036}}
+{'qwk': np.float64(0.438), 'aucLongStay': np.float64(0.791), 'brierLongStay': np.float64(0.1578), 'brierPrior': np.float64(0.2016), 'daysMae': 30.0, 'daysMaePrior': 35.5}
+{'image_model.json': '0.05 MB', 'model_card.json': '0.00 MB', 'photo_heads.json': '0.25 MB', 'standard_listing.json': '0.00 MB', 'text_model.json': '1.00 MB', 'trees.json': '0.88 MB'}
+goal lowered by the standard-listing cap for 58% of test pets, by 20% on average
+a better listing goes with 3.1 fewer expected days on average, 8.5 for the worst-listed quarter
+    PetID  pLongStay  expectedDays  careGoalRM                                                                                                        reasons
+074b67ec2       0.82         86.96         223                   No photo in the listing|Listed by an individual rescuer|Older pets wait longer (2 years old)
+d49c7fc09       0.82         87.62         238 Dogs with a similar look have waited longer|Older pets wait longer (2 years old)|Has an adoption fee (RM 1000)
+f89d30151       0.81         87.66         226                        Dogs with a similar look have waited longer|Listed by an individual rescuer|Mixed breed
+7ea94297b       0.81         86.75         225                   No photo in the listing|Older pets wait longer (5 years old)|Listed by an individual rescuer
+62b173b40       0.81         86.02         199                                            No photo in the listing|Listed by an individual rescuer|Mixed breed
+ffff62841       0.81         87.86         203                   Dogs with a similar look have waited longer|Older pets wait longer (2 years old)|Mixed breed
+test pets: 3972; predicted long stay (p >= 0.5): 772 (19%)
+care goal, all pets: RM 534,627; long-stay pets only: RM 140,060
+one-week sponsorship = RM 23; long-stay goals = 6,063 sponsored weeks
+parity fixtures: 120 synthetic listings, 15 without a photo
+outputs: ['adopt_test.npz', 'adopt_train.npz', 'demo_predictions.csv', 'models', 'paw_train.npz', 'predict_fixtures.json', 'run_log_local.txt']

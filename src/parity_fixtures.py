@@ -63,13 +63,12 @@ def plain(v):
     return None if pd.isna(v) else (v.item() if hasattr(v, "item") else v)
 
 
-def fixture_records(rows: pd.DataFrame, emb, has_photo, X: pd.DataFrame, probs, good_probs=None) -> list:
+def fixture_records(rows: pd.DataFrame, emb, has_photo, X: pd.DataFrame, probs, standard_probs) -> list:
     """The records tools/predict-parity.mts reads: raw fields, photo vector and expected outputs."""
     out = []
     for j in range(len(rows)):
-        expected = {"features": [None if np.isnan(v) else float(v) for v in X.iloc[j].values], "probs": probs[j].tolist()}
-        if good_probs is not None:
-            expected["good_probs"] = good_probs[j].tolist()
+        expected = {"features": [None if np.isnan(v) else float(v) for v in X.iloc[j].values], "probs": probs[j].tolist(),
+                    "standard_probs": standard_probs[j].tolist()}  # the same pet with the standard listing
         out.append({"raw": {c: plain(rows.at[j, c]) for c in RAW_COLS}, "rescuer_count": float(rows.at[j, "rescuer_count"]),
                     "embedding": emb[j].astype(float).tolist() if has_photo[j] else None, "expected": expected})
     return out

@@ -20,7 +20,7 @@ Screen: feed sorted by need, open the top pet, show the reasons and the care goa
 "Sponsor a week", the simulated DuitNow QR, the thank-you and the updated progress.
 
 > Donors see a feed ranked by need. A model trained on fifteen thousand real listings predicts how
-> long each pet will wait, and the pets most likely to wait longest come first. Each pet has a care
+> long each pet will wait, and the pets in greatest need come first. Each pet has a care
 > goal: its expected days in care, times three ringgit thirty a day. The page explains in plain
 > words why this pet may wait: [pet] is [age] old and listed by an individual rescuer. A donor
 > sponsors a week for twenty-three ringgit. In this demo the payment is simulated. In real use, the
@@ -37,8 +37,8 @@ and the care goal stays the same.
 > and sets the care goal. The photo checks use only traits that were linked to longer waits in past
 > listings, such as a collage, text on the photo, or a face that is hard to see. Then the site shows
 > which changes to the listing go with shorter waits, in days. Waiving the fee shortens the wait, but
-> the care goal stays the same: to prevent abuse, it always assumes a well-presented listing, so a
-> weaker listing can never earn a bigger goal.
+> the care goal stays the same: to prevent abuse, it is capped at what the same pet would get with a
+> standard listing, so a worse listing can never earn a bigger goal than that.
 
 ## 4. The model (1:40-2:25)
 

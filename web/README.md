@@ -1,7 +1,7 @@
 # Long Stay Fund: the site
 
 The site of Long Stay Fund, an entry to the PetFinder.my AI Fur Good hackathon (see [../README.md](../README.md)).
-Donors see the pets most likely to wait 100+ days for a home first, and fund their care; rescuers get a listing
+Donors see the pets in greatest need first, and fund their care; rescuers get a listing
 doctor that predicts the wait while they type. Vite + React + TypeScript, built to static files: every model runs
 in the browser, so there is no server. Payments in the demo are simulated.
 

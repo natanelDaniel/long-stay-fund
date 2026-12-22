@@ -21,7 +21,7 @@ import pandas as pd  # noqa: E402
 from sklearn.linear_model import Ridge  # noqa: E402
 
 from features import (CLASS_DAYS, FEATURES, PHOTO_COLS, listing_features, photo_head_features,  # noqa: E402
-                      presented_well, text_tfidf)
+                      standard_listing, text_tfidf)
 
 adopt_dir, train_npz, test_npz, heads_json, model_txt, out_csv, trees_json = sys.argv[1:8]
 DAILY_COST_RM = 3.3
@@ -106,11 +106,11 @@ def reasons(i):
 
 
 exp_days = probs @ CLASS_DAYS
-photo_defaults = json.load(open(trees_json))["photo_defaults"]
-good = booster.predict(presented_well(X, test.Quantity.values, ed["found"], photo_defaults))
-goal_days = np.minimum(exp_days, good @ CLASS_DAYS)
+reference = json.load(open(os.path.join(os.path.dirname(trees_json), "standard_listing.json")))
+std = booster.predict(standard_listing(X, reference))  # the same pet with the standard listing
+goal_days = np.minimum(exp_days, std @ CLASS_DAYS)
 pd.DataFrame({"PetID": test.PetID, "pLongStay": probs[:, 4], "expectedDays": exp_days,
               "careGoalRM": np.round(goal_days * DAILY_COST_RM).astype(int),
-              "needScore": np.minimum(probs[:, 4], good[:, 4]),
+              "needScore": np.minimum(probs[:, 4], std[:, 4]),
               "reasons": [reasons(i) for i in range(len(test))]}).to_csv(out_csv, index=False)
 print(f"scored {len(test)} test pets; mean P(long stay) {probs[:, 4].mean():.3f}; written {out_csv}")

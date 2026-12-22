@@ -81,9 +81,9 @@ const END_HOLD_MS = 1500 // the end card stays up a little longer
 // to see" describes.
 const DEFAULT_PHOTO = '6a5fc85cc.webp'
 // The adoption fee the rescuer enters. With this photo the doctor's top suggestion is then "Waive the adoption fee"
-// (about 5 days sooner); the video applies it, and the care goal stays put because it already assumed no fee.
-// A Node check of the same models (3-year-old dog, this photo): 81% and 87 days with the fee, 74% and 82 days
-// without, care goal RM 256 both times.
+// (about 5 days sooner); the video applies it, and the care goal stays put because it is already capped by the
+// standard listing (no fee). The site with this photo and 3 years: about 86 days with the fee, 81 without, care
+// goal RM 218 both times.
 const FEE_RM = 100
 const END_TITLE = 'Long Stay Fund'
 const END_LINE = 'Live demo, code and notebook: links in the writeup'
@@ -1232,7 +1232,7 @@ const SCENES = {
 
   // 3. The rescuer: the listing doctor, a name, 3 years, a photo and an adoption fee of RM 100, the photo checks,
   //    "What would help", then the fee waived: the wait drops while the care goal stays where it was, because the
-  //    goal already assumed a well-presented listing (no fee). The narration says so, so the scene insists on it.
+  //    goal is already capped by the standard listing (no fee). The narration says so, so the scene insists on it.
   3: {
     async prepare(p, env) {
       await p.goto(`${env.base}/pet/${env.pet.id}`, () => !!document.querySelector('.pet__goal'))
@@ -1293,7 +1293,7 @@ const SCENES = {
       await p.clickAt('label:Adoption fee, RM', { ax: 0.3, ms: 600 })
       await p.selectField()
       await p.type('0', 0)
-      await c.say(5) // waiving the fee shortens the wait, but the care goal stays: it assumes a well-presented listing
+      await c.say(5) // waiving the fee shortens the wait, but the care goal stays: it is capped by the standard listing
       await p.waitFor(() => !document.querySelector('.doctor__panel .helps__change')?.textContent?.startsWith('Waive'), 5000)
       const goalAfter = await p.eval(() => document.querySelectorAll('.doctor__panel .results__pair > div')[1]?.textContent)
       if (goalAfter !== goalBefore) log(`scene 3: WARNING the care goal moved (${goalBefore} -> ${goalAfter}); the narration says it stays`)
@@ -1724,7 +1724,7 @@ async function main() {
 }
 
 // Helpers for scratch checks (import this file); running it as a script records.
-export { Page, Recorder, startChrome, startServer, pickPhoto, onCleanup, runCleanups, sleep, log }
+export { Page, Recorder, startChrome, startServer, pickPhoto, onCleanup, runCleanups, sleep, log, sceneClock, maybeBuild, killTree, removeDir, cleanName, rankPets, feedReady, card, panel, readWav, trimSilence, wavFile, runTts, sayAs, FFMPEG, FFPROBE, W, H, FPS, FEE_RM, PETS_JSON }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   let interrupted = false

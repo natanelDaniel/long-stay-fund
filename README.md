@@ -7,8 +7,8 @@ Funding the pets who wait longest. An entry to the
 **Video:** to be added. <!-- TODO: YouTube URL -->
 **Kaggle notebook:** [nataneldaniel/long-stay-fund](https://www.kaggle.com/code/nataneldaniel/long-stay-fund).
 
-- **Donors** see a feed ranked by need: the pets most likely to wait 100+ days for adoption come
-  first, each with a care goal (expected days in care x RM 3.30 a day) and plain-language reasons.
+- **Donors** see a feed ranked by need, each pet with a care goal (expected days in care x RM 3.30
+  a day, never more than the same pet would get with a standard listing) and plain-language reasons.
 - **Rescuers** get a free listing doctor: predicted wait, photo checks and listing changes linked
   to shorter waits.
 - **Every model runs in the browser** (onnxruntime-web + JSON), so the site is static and costs
@@ -23,7 +23,7 @@ Funding the pets who wait longest. An entry to the
 | `src/` | The same steps as standalone scripts (used during development), and `make_demo_assets.py`, which builds the demo data (see below) |
 | `web/` | The site: Vite + React + TypeScript. `web/src/ml/predict.ts` is the browser port of the model, `web/src/ml/embed.ts` runs DINOv2-small in onnxruntime-web |
 | `web/tools/` | Developer checks that need files built from the competition data: `predict-parity.mts` (browser vs Python, see below), the embedding checks (`embed-parity.mjs`, `embed-check.html`, reference from `make_parity_ref.py`), and `record-demo.mjs`, which records the demo video, stills and cover from a local build with the demo data (needs Chrome and ffmpeg; narration by Kokoro-82M through `tts_kokoro.py` by default, or the Windows voice with `--tts sapi`). Each file's header says how to run it |
-| `results/` | `kaggle_v1/`: log and model card of the Kaggle notebook run whose model files the site uses (version 1 of the linked notebook); `notebook_v5/`: an earlier Kaggle run, before the vocabulary rule; the rest: earlier development runs |
+| `results/` | `kaggle_v1/`: log and model card of the Kaggle notebook run whose model files the site uses (version 1 of the linked notebook); `local_standard_listing/`: log of the local run of the current notebook that made `standard_listing.json` (the anti-gaming cap), the demo predictions and the cap figures, with the same model files; `notebook_v5/`: an earlier Kaggle run, before the vocabulary rule; the rest: earlier development runs |
 | `research/` | Sourced figures behind the care cost, fundraising and payment/hosting estimates |
 | `writeup/` | The Kaggle writeup and the video script |
 

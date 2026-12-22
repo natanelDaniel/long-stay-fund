@@ -39,20 +39,34 @@ interface HeadsModel {
   std: number[]
   heads: Record<string, { type: 'linear' | 'logistic'; w: number[]; b: number }>
 }
+// The standard listing for each pet type ("1" dog, "2" cat): one fixed value for every listing-controlled feature.
+type StandardListing = Record<string, Record<string, number>>
 export interface Models {
   trees: TreesModel
   text: TextModel
   image: LinearModel
   heads: HeadsModel
+  standard: StandardListing
 }
 
 export const FLAGS = ['Subject Focus', 'Eyes', 'Face', 'Near', 'Action', 'Accessory', 'Group', 'Collage', 'Human', 'Occlusion', 'Info', 'Blur']
 const flagCol = (f: string) => 'p_' + f.toLowerCase().replace(/ /g, '_')
 const NO_NAME = /no name|unknown|not named/
+// Everything a rescuer decides about the listing itself. The rest describes the pet, its state or its rescuer.
+export const LISTING_CONTROLLED = ['Fee', 'VideoAmt', 'PhotoAmt', 'desc_words', 'has_name', 'text_score', 'image_score', 'paw_score', ...FLAGS.map(flagCol)]
 
 export function prepareModels(m: Models): Models {
   m.text.index = new Map(m.text.terms.map((t, i) => [t, i]))
   for (const tree of m.trees.trees) tree.sets = tree.t.map((t, i) => (tree.c[i] === 1 ? new Set(t as number[]) : null))
+  // A standard listing that missed a listing feature would leave that feature under the rescuer's control.
+  const want = [...LISTING_CONTROLLED].sort().join()
+  for (const type of ['1', '2']) {
+    const ref = m.standard?.[type]
+    const ok = ref && Object.keys(ref).sort().join() === want && Object.values(ref).every(Number.isFinite)
+    if (!ok || LISTING_CONTROLLED.some((k) => !m.trees.features.includes(k))) {
+      throw new Error('The model files do not match this page. Please reload the page.')
+    }
+  }
   return m
 }
 
@@ -183,35 +197,30 @@ export function photoReport(pf: Record<string, number>, quantity = 1): PhotoRepo
   return { appeal: Math.max(0, Math.min(100, pf.paw_score)), checks }
 }
 
-// ---- anti-gaming: goals and ranking come from a well-presented version of the listing ----
-// The care goal grows with the predicted wait, so a rescuer could raise it by making the listing
-// worse (fewer photos, a poor photo, a high fee). The goal and the feed ranking therefore use the
-// lower of two predictions: the listing as it is, and the same pet with a well-presented listing.
-// What the pet is (age, breed, size, health, coat, how it looks) still counts; how it was listed does not.
-export function presentedWell(m: Models, x: Float64Array, quantity: number, hasPhoto: boolean): Float64Array {
+// ---- anti-gaming: goals and ranking are capped by the same pet with the standard listing ----
+// The care goal grows with the predicted wait, so a rescuer could raise it by making the listing worse
+// (fewer photos, no description, a poor photo, a high fee). The goal and the feed ranking therefore use the
+// lower of two predictions: the listing as it is, and the same pet with the standard listing, where every
+// listing-controlled feature takes a fixed value for the pet's type (models/standard_listing.json, made by
+// the notebook). Nothing in the listing can move that second prediction, so no listing can give a pet a
+// bigger goal or a higher feed score than the standard listing would. It still follows the pet's own
+// details (type, age, breed, sex, colours, size, coat, health answers, number of pets), its state and the
+// rescuer's listing count.
+export function standardListing(m: Models, x: Float64Array): Float64Array {
   const out = Float64Array.from(x)
-  const col = (name: string) => m.trees.features.indexOf(name)
-  out[col('PhotoAmt')] = Math.max(out[col('PhotoAmt')], 4)
-  out[col('desc_words')] = Math.max(out[col('desc_words')], 80)
-  out[col('has_name')] = 1
-  out[col('Fee')] = 0
-  if (!hasPhoto && m.trees.photo_defaults) for (const [k, v] of Object.entries(m.trees.photo_defaults)) out[col(k)] = v
-  out[col('p_face')] = Math.max(out[col('p_face')], 0.9)
-  out[col('p_eyes')] = Math.max(out[col('p_eyes')], 0.85)
-  out[col('p_near')] = Math.max(out[col('p_near')], 0.9)
-  out[col('p_collage')] = Math.min(out[col('p_collage')], 0.05)
-  out[col('p_info')] = Math.min(out[col('p_info')], 0.05)
-  if (quantity === 1) out[col('p_group')] = Math.min(out[col('p_group')], 0.05)
+  const ref = m.standard[String(x[m.trees.features.indexOf('Type')])]
+  if (!ref) throw new Error('No standard listing for this type of pet.')
+  for (const [k, v] of Object.entries(ref)) out[m.trees.features.indexOf(k)] = v
   return out
 }
 
 export function predictWith(m: Models, input: ListingInput, emb: Float32Array | null, dailyCost: number): Prediction {
   const x = featureVector(m, input, emb)
   const asIs = fromVector(m, x, dailyCost, photoReport(photoFeatures(m, emb), input.quantity))
-  const good = classProbs(m, presentedWell(m, x, input.quantity, emb !== null))
-  const goodDays = good.reduce((s, v, k) => s + v * m.trees.class_days[k], 0)
-  const goalDays = Math.min(asIs.expectedDays, goodDays)
-  return { ...asIs, goalDays, careGoalRM: Math.round(goalDays * dailyCost), needScore: Math.min(asIs.pLongStay, good[4]) }
+  const std = classProbs(m, standardListing(m, x))
+  const stdDays = std.reduce((s, v, k) => s + v * m.trees.class_days[k], 0)
+  const goalDays = Math.min(asIs.expectedDays, stdDays)
+  return { ...asIs, goalDays, careGoalRM: Math.round(goalDays * dailyCost), needScore: Math.min(asIs.pLongStay, std[4]) }
 }
 
 function fromVector(m: Models, x: Float64Array, dailyCost: number, photo: PhotoReport | null): Prediction {

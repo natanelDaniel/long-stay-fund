@@ -15,7 +15,7 @@ export function WeekCells({
   size?: 'sm' | 'lg'
   caption?: boolean
 }) {
-  // The goal may cover fewer days than the expected stay (it assumes a well-presented listing), so the
+  // The goal may cover fewer days than the expected stay (it is capped by the standard listing), so the
   // cells follow the goal. A remainder under a quarter of a week joins the last cell.
   const weeks = Math.max(1, Math.ceil(careGoalRM / WEEK_RM - 0.25))
   const funded = raisedRM >= careGoalRM
